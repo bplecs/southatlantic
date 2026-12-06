@@ -1,0 +1,445 @@
+# bftools build configuration for the Afghanistan campaign.
+#
+#   bftools_c miz --config afghanistan_base_v4.toml
+#
+# builds the final mission from the base mission and the templates. Any
+# command line option (--output, --base, ...) overrides the value here.
+# Relative paths are relative to this file's folder.
+
+[mission_build]
+# the finished mission the server runs
+output = "afghanistan_v4.miz"
+# the base mission: objectives, slot zones (TS/TTS), groups, dynamic slots
+base = "afghan_base_v4.miz"
+# payload, radio, frequency and aircraft property templates per airframe
+weapon = "templates/weapons.miz"
+# warehouse inventories: the two production FARPs below (BINVENTORY,
+# RINVENTORY), and DEFAULT. With the [warehouses] rules at the end, only
+# the production FARPs' inventories are used (the base mission's own are
+# empty), and the rules copy them to the other warehouses; DEFAULT is not.
+warehouse = "templates/warehouse.miz"
+# the airbase list bflib writes at each load, which the [warehouses] rules
+# need to find each objective's warehouses
+airbases = "D:/Users/me/Saved Games/DCS.dcs_serverrelease/bfnext_airbases_Afghanistan.json"
+# the options file is copied from here
+options = "templates/options.miz"
+# the invisible FARPs whose warehouses hold each side's production
+blue_production_template = "BINVENTORY"
+red_production_template = "RINVENTORY"
+
+[server]
+# gzip the old bfnext<time>.txt logs (rotated out at each start) in the
+# background, into bfnext<time>.txt.gz. Off by default.
+compress_old_logs = false
+# Settings for the server (bflib.dll), read each time this mission loads;
+# bftools ignores this table. Changes take effect at the next restart.
+#
+# Run admin commands written to <write dir>\<sortie>_admin.txt (e.g.
+# afghanistan_admin.txt in Saved Games\DCS.dcs_serverrelease), replying
+# in <sortie>_admin_replies.txt. Anyone who can write to the write dir can
+# then run admin commands. true (the default if left out) or false.
+admin_command_file = true
+
+# Draw a NATO style unit symbol (frame, type sign, movement vector and
+# label) on every enemy unit a side's JTACs report, for that side only. It
+# is drawn in the side's usual color, fully opaque when the unit is
+# reported, then more transparent once it is no longer reported: 70% at 1
+# minute, 50% at 5 minutes, then evenly down to 10% at the end of its fade
+# length (*_fade_minutes below), and it is removed a minute after that.
+# true (the default if left out) or false.
+jtac_symbols = true
+
+# Put a text mark ("JTAC <id> target <type> marked by code <code>") on the
+# target each JTAC lases, for its side, as well as the symbol. true or
+# false (the default if left out).
+jtac_text_marks = false
+
+# (The JTACs' report intervals, ground_report_seconds and
+# air_report_seconds, are in [optimize] at the end.)
+
+# The movement vector on a reported unit's symbol: a line from the symbol's
+# center along the unit's track. It is *_vector_max_meters long at
+# *_vector_max_mph or faster, in proportion to the speed below that, and
+# absent when the unit is stationary. Ground and air contacts apart, and
+# helicopters (air contacts, air_vector_max_meters long) with a top speed
+# of their own. Whole numbers: meters 0 to 10000 (0: no vectors), mph 1
+# to 2000; if left out, 200 m at 50 mph for ground contacts, 200 m at 700
+# mph for air contacts, and 200 m at 186 mph (300 km/h) for helicopters.
+ground_vector_max_meters = 200
+ground_vector_max_mph = 50
+air_vector_max_meters = 200
+air_vector_max_mph = 700
+helicopter_vector_max_mph = 186
+
+# When a JTAC with a working radio can see where a symbol shows a unit
+# (its last reported position, within the JTAC's range and line of sight)
+# and the unit isn't there, the symbol turns dark gray (keeping its last
+# movement vector), and is removed this many minutes later; seeing the
+# unit again gives it its usual symbol back. A unit that died where none of its
+# side's JTACs saw it keeps its symbol until a JTAC sees that spot, which
+# confirms it destroyed and deletes the symbol. Whole minutes, 1 to 1440;
+# 15 if left out.
+absent_symbol_minutes = 15
+
+# How long each step of a symbol's fade lasts, in seconds: a symbol takes
+# the opacity of the time its current step started at. Symbols are updated
+# at each JTAC scan (every 10 seconds), so shorter steps than that make no
+# difference. Whole seconds, 1 to 3600; 60 if left out.
+symbol_fade_seconds = 60
+
+# How long a lost contact's symbol takes to fade, by kind of contact, in
+# minutes: 70% opaque at 1 minute, 50% at 5 minutes, then evenly down to
+# 10% at this many minutes; removed a minute later. Whole minutes, 6 to
+# 1440; if left out, 60 for ground contacts, 20 for helicopters and 10 for
+# fixed wing aircraft.
+ground_fade_minutes = 60
+helicopter_fade_minutes = 20
+aircraft_fade_minutes = 10
+
+# A spotted contact's symbol shows the position and speed of the newest
+# report at least symbol_delay_seconds old, so a new contact appears that
+# long after it is first reported, where it was then. Whole seconds, 0 to
+# 3600 (0: no delay); 60 if left out. (How often a symbol may change is in
+# [optimize]: symbol_update_seconds.)
+symbol_delay_seconds = 60
+
+# Draw a symbol (the frame and an aircraft or rotor sign, a velocity vector
+# at the air contacts' scale above, and a label with the action, its group
+# id and its aircraft, e.g. "awacs 8648" over "1 A-50") on each friendly
+# action aircraft group: AWACS, tankers, fighters, attack helicopters,
+# drones. Each side sees only its own. A new group's symbol is drawn at
+# once; then it moves to where its aircraft are at most once per
+# friendly_aircraft_symbol_seconds, and it goes with the group.
+# true (the default if left out) or false.
+friendly_aircraft_symbols = true
+
+# How often at most a friendly aircraft symbol is updated. Symbols are
+# checked every 10 seconds (the slow tick), so values below that make no
+# difference. Whole seconds, 1 to 3600; 30 if left out.
+friendly_aircraft_symbol_seconds = 30
+
+# Draw each side's own ground units on its map as symbols, the JTAC
+# symbols' kind, a group at a time: each group is one sign for what it
+# does (a SAM site all air defence, a mortar squad a mortar, a logistics
+# group supply...), and the groups of one sign within a 300 x 200 m frame
+# share a symbol. Its text names an air defence site by its system ("SA-6
+# Kub", "SA-11 BUK"), anything else by its units' types counted ("3
+# BMP-3"). Objective groups (asleep or not), deployed groups and troops;
+# not crates, aircraft or ships. A new symbol is drawn at once, one that
+# empties goes at once; a drawn one moves or relabels at most once per
+# friendly_ground_unit_symbol_seconds. The drawing is spread over the
+# ticks ([optimize] ground_symbol_budget_ms, 10 ms per tick if left out).
+# true or false (the default if left out).
+friendly_ground_unit_symbols = true
+
+# How often at most a friendly ground symbol changes. Whole seconds, 1 to
+# 3600; 60 if left out.
+friendly_ground_unit_symbol_seconds = 60
+
+# The text mark on each of a side's own ground groups (objective groups,
+# deployed groups, troops: "objective group id ... of class ..."), as
+# Rust has them; crates and action aircraft keep theirs either way.
+# true (the default if left out) or false.
+friendly_ground_unit_text_marks = false
+
+# The text under each friendly ground symbol of base units (objective
+# groups) summarizing what it draws ("SA-6 Kub", "3 BMP-3"). Off, a symbol is its frame and sign alone (one map shape fewer
+# each). true or false (the default if left out).
+friendly_ground_unit_symbol_text = false
+
+# The same text for player-deployed units (deployed groups and troops),
+# whose symbols are never shared with base units. true (the default if
+# left out) or false.
+friendly_deployable_symbol_text = true
+
+# Which friendly ground units get symbols: "awake" only the awake ones
+# (objective groups spawned or about to be), "shown" the shown ones too,
+# "all" every one, asleep too. Deployed groups and troops are always in
+# the world, so always drawn. "awake" if left out.
+friendly_ground_unit_symbols_for = "awake"
+
+# Artillery rounds do realistic damage around where they land. DCS's own
+# damage kills infantry and armour about as far from an impact as real
+# rounds would, but soft vehicles only within a few meters (a 152 mm shell
+# 10 m from a truck took 30% of its life; a real one would wreck it). With
+# this on, each impact of an artillery mission's round destroys the soft
+# vehicles near it (a tiny charge right at each, so the soldiers around
+# aren't killed too) and disables the armour very near it; the kills are
+# credited to the gun that fired. true (the default if left out) or false.
+realistic_munitions = true
+
+# What hides a vehicle from an impact's blast: the terrain, and map
+# buildings. DCS gives map buildings no size, so they are sized two ways.
+# Coarse: a size by type from [los_building_sizes] below, else
+# los_building_default_size (length x width x height, meters). Precise:
+# each type measured once with DCS's own search (it falls back to coarse
+# if DCS can't measure; the sizes are kept in
+# bfnext_building_sizes_<map>.json in the write dir, per DCS version); it
+# takes precedence when both are on. Both off: buildings don't count.
+# Defaults: terrain true, coarse true, precise false.
+blast_masking_terrain = true
+blast_masking_building_coarse = true
+blast_masking_building_precise = true
+
+# Whether buildings also hide what is seen, after the terrain: the JTACs'
+# spotting, the EWRs and the objectives' threat checks. Sized the same two
+# ways (defaults: coarse true, precise false); the buildings within
+# los_honor_buildings_radius_meters (150 if left out) of either end of the
+# line count. Both off: line of sight is the terrain's alone. The time
+# spent is logged every 10 minutes.
+los_honor_buildings_coarse = true
+los_honor_buildings_precise = true
+los_honor_buildings_radius_meters = 150
+
+# (Both:) the coarse size of a building not in [los_building_sizes].
+los_building_default_size = "10x10x6"
+
+# Buildings lower than this, in meters (its box's height, however it was
+# sized), don't hide anything: clutter such as garbage piles. 2 if left
+# out.
+los_honor_buildings_min_height_meters = 2
+
+# How far, in meters per cube root of the round's explosive kg (a Msta's
+# 7.65 kg shell: x 1.97). Soft vehicles (not infantry, not Armor or APC)
+# within soft_kill_factor are destroyed (12: 24 m for the Msta), and out
+# to soft_damage_factor (20: 39 m) destroyed with a chance falling from
+# 100% to 0. Armour within armor_disable_factor (4: 8 m) is disabled
+# (weapons hold, its AI off) if it is alone in its group, as DCS controls
+# ground units only by group; in a bigger group it is destroyed with
+# armor_kill_chance (0.5) instead. A vehicle the terrain hides from the
+# impact has that chance cut by the inverse square of its distance d:
+# times (masked_reference_factor x the cube root / d)^2, at most 1 (5:
+# where DCS's own blast destroys a truck anyway). Buildings (DCS's scenery
+# objects and statics) hide vehicles the same way; trees don't count, as
+# DCS doesn't show them to scripts. The values here are the defaults.
+#[realistic_munitions]
+#soft_kill_factor = 12
+#soft_damage_factor = 20
+#armor_disable_factor = 4
+#armor_kill_chance = 0.5
+#masked_reference_factor = 5
+
+# The explosive of munitions, kg of TNT, by DCS weapon name (as the logs
+# show them). Built in: 2A64_152 (Msta) 7.65, 2A33_152 (Akatsia) 5.9,
+# M185_155 (M-109) 10.8, 2A60_120 (2B11 mortar) 3.4, GRAD_9M22U 6.4,
+# URAGAN_9M27F 51.9, SMERCH_9M55F 92.5. A munition with none known does
+# only DCS's damage (the log says so the first time).
+#[realistic_munitions.explosive_kg]
+#"K307_155HE" = 10.8
+
+# Limit realistic damage to some munitions: if any are listed here, only
+# those do realistic damage. Each line is "<name>" = true (false leaves it
+# out).
+#[realistic_munitions.whitelist]
+#"2A64_152" = true
+
+# Munitions that never do realistic damage, whatever the whitelist says.
+#[realistic_munitions.blacklist]
+#"M26" = true
+
+# Shot spotting: the JTACs and the groups with a radio that spot fire
+# (squads by default; deployables with "shot_spotter": true; unit types
+# tagged ShotSpotter) see the flashes, tracers and smoke trails of enemy
+# fire, even where they can't see the units firing. Evidence builds up
+# over repeated fire; a spotted source is drawn on the side's map by its
+# kind of fire only (small arms, anti-armor, AAA, SAM, artillery, MLRS,
+# helicopter: helicopters are spotted while they fire),
+# never the unit type or count, and fades over fade_minutes since it was
+# last seen. shot_spotter_radio_alert: the spotter radios its side when it
+# spots new fire. Counter-battery is set per artillery group in the JTAC
+# Artillery menu (Off, Arty, Any).
+[shot_spotting]
+enabled = true
+shot_spotter_radio_alert = true
+fade_minutes = 30
+# a source's evidence is halved every this many seconds
+#evidence_decay_seconds = 120
+# a shooter's shots this close together count once
+#merge_seconds = 5
+# a counter-battery battery fires this long after the first sighting, so
+# more spotters' reports can narrow the target (also a realistic reaction
+# time); it fires twice its fire_for_effect_volley, as it fires blind
+counter_battery_reaction_seconds = 60
+# night on the mission's clock, with this much twilight either side
+#night_start_hour = 19
+#night_end_hour = 5
+#twilight_minutes = 60
+# the mission's visibility, fog and dust limit the ranges
+#weather = true
+# A kind's ranges (meters, by day and by night), position error across the
+# line of sight (the bearing) and along it (the distance), each percent of
+# the distance, one sigma, and the least evidence one sighting gives (1: spotted at
+# once). Kinds: small_arms, anti_armor, aaa, sam, artillery, mlrs,
+# helicopter. The
+# values here are the defaults.
+#[shot_spotting.mlrs]
+#day_meters = 15000
+#night_meters = 20000
+#error_percent = 4
+#range_error_percent = 10
+#min_evidence = 1
+# A weapon's kind, by DCS weapon name, over the one guessed from the shooter.
+#[shot_spotting.weapons]
+#"GRAD_9M22U" = "mlrs"
+
+# Building sizes by DCS type name (as -admin scenery-near logs them),
+# "length x width x height" in meters, for the coarse sizing (both
+# blast_masking_building_coarse and los_honor_buildings_coarse).
+#[los_building_sizes]
+#"TOWNHOUSEAFGHANISTAN_02" = "12x8x5"
+
+# Performance settings (bflib.dll, read each time this mission loads;
+# bftools ignores this table). Each trades work on DCS's main thread, where
+# every millisecond holds up the whole server, against how fast or how
+# fully something happens. The values here are the behaviour before the
+# settings existed. Logs/bfperf.txt shows each minute what things cost.
+[optimize]
+# The spawn queue's time per timer tick (spawns, or despawns, which go
+# first), milliseconds: it stops once a tick has spent this long (each DCS
+# addGroup takes about 5 ms, so an objective waking with 200 groups queued
+# can otherwise hold a tick up 60 ms). 0: no limit, 1/16 of the queue per
+# tick. 0 to 1000; 0 if left out.
+spawn_budget_ms = 10
+
+# The least time between state snapshots, seconds. Each snapshot is taken
+# on the main thread (about 16 ms for this campaign) before it is saved in
+# the background; the changes made meanwhile wait for the next. 0: every
+# slow tick with changes. 0 to 3600; 0 if left out.
+snapshot_min_seconds = 0
+
+# The time building masking may spend per tick listing the map objects of
+# a new tile, and measuring new building types (precise sizing),
+# milliseconds. Less spreads the work over more ticks, so buildings count
+# later. 0.1 to 1000; 20 and 2 if left out.
+building_list_budget_ms = 20
+building_measure_budget_ms = 2
+
+# How many timer ticks (seconds) one pass over the moving units' positions
+# takes: each tick reads 1/this of them. Fewer: positions fresher, more
+# work per tick. 1 to 600; 16 if left out.
+unit_position_pass_ticks = 16
+
+# Shot spotting's line of sight checks per tick (1 to 100000; 60), and the
+# transports polled per tick for the ceiling report (1 to 1000; 8).
+shot_checks_per_tick = 60
+ceiling_polls_per_tick = 8
+
+# Whether bfnext.txt gets the debug lines (a busy server writes thousands,
+# each written out at once); false logs info and above. The BFLIB_LOG
+# environment variable, if set, wins. true if left out.
+debug_log = false
+
+# Whether each line of bfnext.txt is written out at once (true), or left in
+# a 64 KB buffer until it fills or the timer tick flushes it, once a second
+# (false: far fewer writes on the main thread; the log lags up to a
+# second). Warnings and errors are always written at once. Apart from
+# debug_log. true if left out.
+debug_log_flush_every_line = true
+
+# Whether bfnext.txt is written through a memory mapping of the file: each
+# line is a copy into memory, which Windows writes to the file in its own
+# time, even if DCS crashes (only a power cut or a Windows crash loses the
+# last lines). While the server runs, the file ends in zeros (it is grown
+# 64 MB ahead); it is cut to its length when closed, or at the next start
+# after a crash. Over debug_log_flush_every_line, which then
+# doesn't matter. false if left out.
+log_memory_mapped = false
+
+# Whether the performance counters run and write Logs/bfperf.txt. true if
+# left out.
+perf_log = true
+
+# Over the campaign config's (afghanistan_CFG) unit_cull_distance,
+# ground_vehicle_cull_distance and slow_timed_events_freq (the config file
+# is left as it is): how near an enemy aircraft (meters), or an enemy
+# ground unit, wakes an objective's groups, and how often the slow timed
+# events run (EWR, culling, JTAC contacts, the state snapshot), seconds.
+# If left out, the campaign config's.
+unit_cull_distance_meters = 83000
+ground_vehicle_cull_distance_meters = 12500
+slow_timed_events_seconds = 10
+
+# How long, in seconds, an objective group stays awake once it has no
+# reason to be (each group wakes and is culled on its own). It replaced
+# cull_after_seconds (which no longer culls objective groups) on
+# 2026-12-05. Units cost DCS even idle: after the AI load test the woken
+# objectives kept DCS at a full core until they were culled. Shorter frees
+# the server sooner; a group woken again respawns (each DCS addGroup about
+# 5 ms). 0 to 86400; 300 by default.
+awake_hold_seconds = 300
+
+# Incoming fire: asleep objective groups within a weapon's reach of where
+# it will land are woken this many seconds before it does (0: off), so it
+# lands on real units. 10 by default. The reach is
+# impact_wake_radius_meters (150 by default), or a weapon's own:
+# impact_wake_radius = ["Mk_82:250", ...] (the DCS weapon names in the
+# 'realistic munitions:' log lines).
+wake_before_impact_seconds = 10
+impact_wake_radius_meters = 150
+
+# The shown state: an objective group an enemy aircraft could see (within
+# the aircraft cull distance) but with no reason to be awake is placed as
+# statics of its units, about a tenth of their cost. With it on, aircraft
+# no longer wake groups by distance: a group wakes for damage, its SAM or
+# AAA range, enemy ground units, incoming fire, or a hit on its statics.
+# Shown groups go back to sleep shown_hold_seconds (120 by default) after
+# no enemy aircraft can see them. Off by default.
+shown_state = true
+
+# What an enemy aircraft sees for the shown state, by airframe (DCS gives
+# scripts no way to see a targeting pod, so it goes by type): targeting pod
+# jets see pod_range_meters, helicopters and jets with stabilized sights
+# sight_range_meters, any other aircraft visual_range_meters (by eye). All
+# the way round, along the ground, line of sight permitting. A type of its
+# own: sensor_range = ["TYPE:meters", ...]. Players and AI alike.
+pod_airframes = ["A-10C", "A-10C_2", "AV8BNA", "F-14B", "F-15E", "F-15ESE", "F-16C_50", "FA-18C_hornet", "JF-17"]
+sight_airframes = ["AH-64D_BLK_II", "Ka-50", "Ka-50_3", "OH-58D", "OH58D", "Mi-24P", "SA342L", "SA342M", "Su-25T"]
+pod_range_meters = 83000
+sight_range_meters = 40000
+visual_range_meters = 20000
+
+# The fuel and ammo trucks: asleep, shown and awake like any objective
+# group, and for their own side too: shown when a friendly aircraft sees
+# them, awake when a friendly player aircraft is within
+# service_wake_aircraft_meters or a friendly unit in the world (other trucks
+# aside) within service_wake_unit_meters (DCS rearms within about 210 m).
+# Off: always present, as before.
+services_sleep = true
+service_wake_aircraft_meters = 5000
+service_wake_unit_meters = 500
+
+# Whether AI aircraft wake objectives only within their type's threatened
+# distance (the campaign config's threatened_distance: 14 km for a Ka-50 or
+# an AH-64D) instead of the aircraft cull distance above (83 km), which is
+# that long so players' targeting pods can see targets; players keep it.
+# In the AI load test, AI attack helicopters woke 16 objectives from 26 to
+# 82 km away; with it, the next test woke 6 objectives where the one
+# before woke 22, and kept its full frame rate. true if left out.
+ai_aircraft_wake_at_threat_distance = true
+
+# How often each unit with a working radio (deployed groups, troop squads
+# and player aircraft acting as JTACs) may report or refresh a contact on
+# its side's map: one ground contact per ground_report_seconds,
+# and separately one air contact per air_report_seconds. A unit
+# reports the contacts its side's map doesn't show yet first, then
+# refreshes the one reported longest ago. Whole seconds, 1 to 3600; 10 if
+# left out. (In [server], where they were, they still work; these win.)
+ground_report_seconds = 10
+air_report_seconds = 10
+
+# A spotted contact's symbol changes on the map (moves, turns its vector,
+# fades a step, turns gray) at most once per this many seconds; its first
+# drawing and its removal aren't held back. 0 to 3600 (0: no limit); 60 if
+# left out. (In [server], where it was, it still works; this wins.)
+symbol_update_seconds = 60
+
+[warehouses]
+# each warehouse a copy of its side's production FARP (BINVENTORY or
+# RINVENTORY, placed in the base mission), so the weapons and fuel are as
+# limited as those are
+rules = [
+  ".*:copyof:BINVENTORY:blue",
+  ".*:copyof:RINVENTORY:red",
+]
+
+
