@@ -10,7 +10,7 @@
 # the finished mission the server runs
 output = "afghanistan_v4.miz"
 # the base mission: objectives, slot zones (TS/TTS), groups, dynamic slots
-base = "afghan_base_v4.miz"
+base = "afghan_base_v6.miz"
 # payload, radio, frequency and aircraft property templates per airframe
 weapon = "templates/weapons.miz"
 # warehouse inventories: the two production FARPs below (BINVENTORY,
