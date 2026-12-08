@@ -9,6 +9,12 @@
 [mission_build]
 # the finished mission the server runs
 output = "afghanistan_v4.miz"
+# the troop types, deployables and engineer squads (bftools groups-from-cfg
+# wrote it from afghanistan_CFG; Stinger and Igla are both MANPADS there)
+group_definitions = "afghanistan_groups.toml"
+# (C only) the unit definitions file (unitdefs.h): each unit type's tags and
+# radio in one stanza
+unit_definitions = "afghanistan_units.toml"
 # the base mission: objectives, slot zones (TS/TTS), groups, dynamic slots
 base = "afghan_base_v6.miz"
 # payload, radio, frequency and aircraft property templates per airframe
@@ -433,6 +439,61 @@ air_report_seconds = 10
 # left out. (In [server], where it was, it still works; this wins.)
 symbol_update_seconds = 60
 
+[capture]
+# The capture mechanic (README, "The capture settings: [capture]"). An
+# objective changes hands when every condition that is on holds for an
+# attacker, without a break, for capture_victory_minimum_duration_seconds.
+#
+# Capturing needs this fraction of the value of the objective's capture
+# points: the CP trigger zones inside it (bftools capture-points put CP1-CP26
+# on the airfields), and each FOB's and logistics hub's Invisible FARP.
+# 0 is off; otherwise over 0.5, at most 1.
+capture_objective_needs_capture_points_fraction = 1.0
+# No hostility (shots, weapons landing, hits) inside the boundary or this
+# far outside it (0: off; 1: just the boundary), for this long.
+capture_objective_needs_peace_radius_meters = 0
+capture_objective_needs_peace_seconds = 120
+# The attacker's units inside the boundary, by dominance, at least this many
+# times the defender's (0: off).
+capture_objective_needs_force_predominance = 2.0
+# The defaults for groups and capture points the tables below don't give.
+unit_dominance_default = 1
+capture_skill_default = 0
+build_skill_default = 0
+capture_point_difficulty_default = 1
+capture_point_value_default = 1
+# How near a unit must be to work on a capture point.
+capture_point_capture_radius_meters = 50
+# A unit of capture skill 1 adds 1 to a point's bucket in this many seconds.
+standard_capture_rate_seconds = 30
+# The conditions must hold this long; then the objective can't change hands
+# again for this long.
+capture_victory_minimum_duration_seconds = 120
+capture_objective_minimum_cooldown_seconds = 300
+# Supplies a newly captured objective needs before it is spawnable (only 0,
+# at once, until the supply mechanic exists).
+objective_spawnable_requires_supplies = 0
+
+# Capture skill by miz template group name: each living unit of a group made
+# from the template, within the radius of a capture point, adds this.
+[capture.skill]
+BSTANDARDTROOP = 2.0
+RSTANDARDTROOP = 2.0
+BATTROOP = 0.5
+RATTROOP = 0.5
+BJTACTROOP = 0.1
+RJTACTROOP = 0.1
+BSTINGERTROOP = 0.1
+RIGLATROOP = 0.1
+BENGINEER = 1.0
+RENGINEER = 1.0
+
+# Build skill, the same way: the engineers (for the repair and deployable
+# mechanics to come).
+[capture.build_skill]
+BENGINEER = 1.0
+RENGINEER = 1.0
+
 [warehouses]
 # each warehouse a copy of its side's production FARP (BINVENTORY or
 # RINVENTORY, placed in the base mission), so the weapons and fuel are as
@@ -443,3 +504,27 @@ rules = [
 ]
 
 
+
+# (C only) the AI transports (transport.h; README, "AI transports"): on the test
+# server they fly for real (airstart); the default is "simulated"
+[transports]
+transport_to_objective_manifestation = "airstart"
+transport_to_field_manifestation = "airstart"
+
+
+
+# (C only) the radio network (radio.h; docs/design-radio.md, the server admin
+# guide). With this table the network is on: a group reports to its side only
+# while it is in contact with an objective that has an intact radio. This
+# table holds only the network's settings: who carries a radio is in each unit
+# type's stanza in the unit definitions file (afghanistan_units.toml) and each
+# group's in the group definitions file (afghanistan_groups.toml).
+[radio]
+radio_network = "rangeonly"
+radio_los_honor_earth_curvature = false
+radio_objectives_honor_los = false
+radio_objective_radios_are_vulnerable_objects = false
+radio_pathing = "all"
+radio_network_update_seconds = 10
+radio_shout_meters = 50
+radio_objective_reports_per_minute = 60

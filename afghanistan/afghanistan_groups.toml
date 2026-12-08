@@ -1,0 +1,804 @@
+# Group definitions (bftools groups-from-cfg): the troop types,
+# deployables and engineer squads, by side. The mission's bftools
+# config names this file ([mission_build] group_definitions); bflib
+# reads it over the campaign config's troops and deployables.
+#
+# Afghanistan (2026-12-07): the Stinger (blue) and Igla (red) squads are
+# both MANPADS, so a captured objective's squads of that type carry over.
+
+[troops.blue."JTAC 2-man"]
+template = "BJTACTROOP"
+can_capture = false
+limit = 10
+limit_enforce = "DeleteOldest"
+weight = 400
+cost = 2
+seats_required = 2
+
+[troops.blue."JTAC 2-man".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.blue."Standard"]
+template = "BSTANDARDTROOP"
+can_capture = true
+limit = 60
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 0
+seats_required = 8
+
+[troops.blue."Standard".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.blue."Paratroopers"]
+# (C only) airdroppable: dropped from an AI transport plane (transport.h); its template holds only
+# units that can jump (bftools warns of any that can't)
+template = "BPARATROOPERS"
+airdrop = true
+can_capture = true
+limit = 60
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 0
+seats_required = 8
+
+[troops.blue."Paratroopers".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.blue."Anti Tank"]
+template = "BATTROOP"
+can_capture = true
+limit = 20
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 5
+seats_required = 7
+
+[troops.blue."Anti Tank".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.blue."Mortar"]
+template = "BMORTARTROOP"
+can_capture = true
+limit = 20
+limit_enforce = "DeleteOldest"
+weight = 1200
+cost = 5
+seats_required = 8
+
+[troops.blue."Mortar".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.blue."MANPADS"]
+template = "BSTINGERTROOP"
+can_capture = false
+limit = 25
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 25
+seats_required = 5
+
+[troops.red."JTAC 2-man"]
+template = "RJTACTROOP"
+can_capture = false
+limit = 10
+limit_enforce = "DeleteOldest"
+weight = 400
+cost = 2
+seats_required = 2
+
+[troops.red."JTAC 2-man".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.red."Standard"]
+template = "RSTANDARDTROOP"
+can_capture = true
+limit = 60
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 0
+seats_required = 7
+
+[troops.red."Standard".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.red."Paratroopers"]
+# (C only) airdroppable: dropped from an AI transport plane (transport.h); its template holds only
+# units that can jump (bftools warns of any that can't)
+template = "RPARATROOPERS"
+airdrop = true
+can_capture = true
+limit = 60
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 0
+seats_required = 8
+
+[troops.red."Paratroopers".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.red."Anti Tank"]
+template = "RATTROOP"
+can_capture = true
+limit = 20
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 2
+seats_required = 7
+
+[troops.red."Anti Tank".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.red."Mortar"]
+template = "RMORTARTROOP"
+can_capture = true
+limit = 20
+limit_enforce = "DeleteOldest"
+weight = 1200
+cost = 5
+seats_required = 7
+
+[troops.red."Mortar".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[troops.red."MANPADS"]
+template = "RIGLATROOP"
+can_capture = false
+limit = 25
+limit_enforce = "DeleteOldest"
+weight = 1000
+cost = 25
+seats_required = 5
+
+[deployables.blue."Roland ADS"]
+menu = ["Radar SAMs"]
+template = "DEPROLAND"
+limit = 8
+limit_enforce = "DeleteOldest"
+cost = 50
+
+[deployables.blue."Roland ADS".ewr]
+range = 20000
+
+[deployables.blue."Roland ADS".crates."Roland"]
+weight = 1500
+required = 2
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Hawk System"]
+menu = ["Radar SAMs"]
+template = "DEPHAWK"
+limit = 8
+limit_enforce = "DeleteOldest"
+cost = 75
+
+[deployables.blue."Hawk System".repair_crate]
+name = "Hawk Repair"
+weight = 1500
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Hawk System".ewr]
+range = 60000
+
+[deployables.blue."Hawk System".crates."Hawk Launcher"]
+weight = 1500
+required = 1
+pos_unit = "Hawk ln"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Hawk System".crates."Hawk Search Radar"]
+weight = 1500
+required = 1
+pos_unit = "Hawk sr"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Hawk System".crates."Hawk Track Radar"]
+weight = 1500
+required = 1
+pos_unit = "Hawk tr"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Hawk System".crates."Hawk CC"]
+weight = 1500
+required = 1
+pos_unit = "Hawk pcp"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Avenger"]
+menu = ["IR SAMs"]
+template = "DEPAVENGER"
+limit = 15
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.blue."Avenger".crates."Avenger Crate"]
+weight = 1500
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Linebacker"]
+menu = ["IR SAMs"]
+template = "DEPLINEBACKER"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.blue."Linebacker".crates."Linebacker Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."Gepard"]
+menu = ["AAA"]
+template = "DEPGEPARD"
+limit = 15
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.blue."Gepard".crates."Gepard Crate"]
+weight = 1500
+required = 4
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Vulcan"]
+menu = ["AAA"]
+template = "DEPVULCAN"
+limit = 15
+limit_enforce = "DeleteOldest"
+cost = 15
+
+[deployables.blue."Vulcan".crates."Vulcan Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Howitzer"]
+menu = ["Ground Units"]
+template = "DEPFIRTINA"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.blue."Howitzer".crates."Howitzer Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Howtz Battery"]
+menu = ["Ground Units"]
+template = "DEP6FIRTINA"
+limit = 2
+limit_enforce = "DeleteOldest"
+cost = 100
+
+[deployables.blue."Howtz Battery".crates."Howtz Battery Crate"]
+weight = 1500
+required = 4
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."MLRS"]
+menu = ["Ground Units"]
+template = "DEPBMLRS"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.blue."MLRS".crates."MLRS crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Bradley"]
+menu = ["Ground Units"]
+template = "DEPBRADLEY"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 50
+
+[deployables.blue."Bradley".jtac]
+jtac_lasing_range_meters = 8000
+jtac_spotting_ground_meters = 8000
+jtac_spotting_helicopter_meters = 8000
+jtac_spotting_fixedwing_meters = 8000
+
+[deployables.blue."Bradley".crates."Bradley Crate"]
+weight = 1500
+required = 4
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Leopard MBT"]
+menu = ["Ground Units"]
+template = "DEPLEOPARD"
+limit = 8
+limit_enforce = "DeleteOldest"
+cost = 100
+
+[deployables.blue."Leopard MBT".crates."Leopard Crate"]
+weight = 1500
+required = 4
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Scout Car"]
+menu = ["Ground Units"]
+template = "DEPBSCOUT"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 15
+
+[deployables.blue."Scout Car".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[deployables.blue."Scout Car".crates."Scout Car Crate"]
+weight = 1500
+required = 1
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Ammo Truck"]
+menu = ["Ground Units"]
+template = "DEPBAMMO"
+limit = 100
+limit_enforce = "DeleteOldest"
+cost = 5
+
+[deployables.blue."Ammo Truck".crates."Ammo Truck Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."Fuel Truck"]
+menu = ["Ground Units"]
+template = "DEPBFUEL"
+limit = 5
+limit_enforce = "DeleteOldest"
+cost = 10
+
+[deployables.blue."Fuel Truck".crates."Fuel Truck Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.blue."EWR"]
+menu = ["EWRs"]
+template = "DEPFPS117"
+limit = 12
+limit_enforce = "DeleteOldest"
+cost = 10
+
+[deployables.blue."EWR".ewr]
+range = 500000
+
+[deployables.blue."EWR".crates."EWR Crate"]
+weight = 1500
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.blue."FARP"]
+template = "BDEPFARP"
+limit = 4
+limit_enforce = "DeleteOldest"
+cost = 200
+
+[deployables.blue."FARP".logistics]
+pad_templates = ["DEPBFARPPAD0", "DEPBFARPPAD1", "DEPBFARPPAD2", "DEPBFARPPAD3"]
+ammo_template = "DEPBFARPAMMO"
+fuel_template = "DEPBFARPFUEL"
+barracks_template = "DEPBFARPTENT"
+
+[deployables.blue."FARP".crates."FARP Crate"]
+weight = 1500
+required = 5
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 6 Kub"]
+menu = ["Radar SAMs"]
+template = "DEPSA6"
+limit = 6
+limit_enforce = "DeleteOldest"
+cost = 50
+
+[deployables.red."SA 6 Kub".repair_crate]
+name = "Kub Repair"
+weight = 1500
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 6 Kub".ewr]
+range = 30000
+
+[deployables.red."SA 6 Kub".crates."Kub Launcher"]
+weight = 1500
+required = 2
+pos_unit = "Kub 2P25 ln"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 6 Kub".crates."Kub Radar"]
+weight = 1500
+required = 1
+pos_unit = "Kub 1S91 str"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA8"]
+menu = ["Radar SAMs"]
+template = "DEPSA8"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.red."SA8".crates."SA8"]
+weight = 1500
+required = 2
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 2 Devina"]
+menu = ["Radar SAMs"]
+template = "DEPSA2"
+limit = 3
+limit_enforce = "DeleteOldest"
+cost = 125
+
+[deployables.red."SA 2 Devina".repair_crate]
+name = "SA2 Repair"
+weight = 1500
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 2 Devina".ewr]
+range = 60000
+
+[deployables.red."SA 2 Devina".crates."SA-2 Divina"]
+weight = 1500
+required = 4
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 11 Buk"]
+menu = ["Radar SAMs"]
+template = "DEPSA11"
+limit = 6
+limit_enforce = "DeleteOldest"
+cost = 100
+
+[deployables.red."SA 11 Buk".repair_crate]
+name = "Buk Repair"
+weight = 1500
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 11 Buk".ewr]
+range = 60000
+
+[deployables.red."SA 11 Buk".crates."SA11 Launcher"]
+weight = 1500
+required = 2
+pos_unit = "SA-11 Buk LN 9A310M1"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 11 Buk".crates."SA11 Search Radar"]
+weight = 1500
+required = 1
+pos_unit = "SA-11 Buk SR 9S18M1"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA 11 Buk".crates."SA11 CC"]
+weight = 1500
+required = 1
+pos_unit = "SA-11 Buk CC 9S470M1"
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA15 Tor"]
+menu = ["Radar SAMs"]
+template = "DEPSA15"
+limit = 8
+limit_enforce = "DeleteOldest"
+cost = 70
+
+[deployables.red."SA15 Tor".ewr]
+range = 20000
+
+[deployables.red."SA15 Tor".crates."SA15 Tor"]
+weight = 1500
+required = 2
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."ZU23 Emplacement"]
+menu = ["AAA"]
+template = "DEPZU23"
+limit = 20
+limit_enforce = "DeleteOldest"
+cost = 5
+
+[deployables.red."ZU23 Emplacement".crates."ZU23 Emplacement"]
+weight = 1000
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."Shilka"]
+menu = ["AAA"]
+template = "DEPSHILKA"
+limit = 15
+limit_enforce = "DeleteOldest"
+cost = 15
+
+[deployables.red."Shilka".crates."Shilka Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."Tunguska"]
+menu = ["AAA"]
+template = "DEPTUNGUSKA"
+limit = 15
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.red."Tunguska".crates."Tunguska Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA9 Strela"]
+menu = ["IR SAMs"]
+template = "DEPSA9"
+limit = 15
+limit_enforce = "DeleteOldest"
+cost = 10
+
+[deployables.red."SA9 Strela".crates."SA9 Strela Crate"]
+weight = 1500
+required = 1
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."SA13 Strela"]
+menu = ["IR SAMs"]
+template = "DEPSA13"
+limit = 15
+limit_enforce = "DeleteOldest"
+cost = 20
+
+[deployables.red."SA13 Strela".crates."SA13 Strela Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+[deployables.red."Howitzer"]
+menu = ["Ground Units"]
+template = "DEPMSTA"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.red."Howitzer".crates."Howitzer Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."Howtz Battery"]
+menu = ["Ground Units"]
+template = "DEP6MSTA"
+limit = 2
+limit_enforce = "DeleteOldest"
+cost = 100
+
+[deployables.red."Howtz Battery".crates."Howtz Battery Crate"]
+weight = 1500
+required = 4
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."MLRS Grad"]
+menu = ["Ground Units"]
+template = "DEPRGRAD"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.red."MLRS Grad".crates."MLRS Grad"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."MLRS Uragan"]
+menu = ["Ground Units"]
+template = "DEPRMLRS"
+limit = 6
+limit_enforce = "DeleteOldest"
+cost = 25
+
+[deployables.red."MLRS Uragan".crates."MLRS Uragan"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."T80"]
+menu = ["Ground Units"]
+template = "DEPT80"
+limit = 8
+limit_enforce = "DeleteOldest"
+cost = 100
+
+[deployables.red."T80".crates."T80 Crate"]
+weight = 1500
+required = 4
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."Scout Car"]
+menu = ["Ground Units"]
+template = "DEPRSCOUT"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 15
+
+[deployables.red."Scout Car".jtac]
+jtac_lasing_range_meters = 12000
+jtac_spotting_ground_meters = 12000
+jtac_spotting_helicopter_meters = 12000
+jtac_spotting_fixedwing_meters = 12000
+
+[deployables.red."Scout Car".crates."Scout Car Crate"]
+weight = 1500
+required = 1
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."BMP3"]
+menu = ["Ground Units"]
+template = "DEPBMP3"
+limit = 10
+limit_enforce = "DeleteOldest"
+cost = 50
+
+[deployables.red."BMP3".jtac]
+jtac_lasing_range_meters = 8000
+jtac_spotting_ground_meters = 8000
+jtac_spotting_helicopter_meters = 8000
+jtac_spotting_fixedwing_meters = 8000
+
+[deployables.red."BMP3".crates."BMP3 Crate"]
+weight = 1500
+required = 4
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."Ammo Truck"]
+menu = ["Ground Units"]
+template = "DEPRAMMO"
+limit = 100
+limit_enforce = "DeleteOldest"
+cost = 10
+
+[deployables.red."Ammo Truck".crates."Ammo Truck Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."Fuel Truck"]
+menu = ["Ground Units"]
+template = "DEPRFUEL"
+limit = 5
+limit_enforce = "DeleteOldest"
+cost = 10
+
+[deployables.red."Fuel Truck".crates."Fuel Truck Crate"]
+weight = 1500
+required = 2
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."EWR"]
+menu = ["EWRs"]
+template = "DEP1L13"
+limit = 12
+limit_enforce = "DeleteOldest"
+cost = 10
+
+[deployables.red."EWR".ewr]
+range = 500000
+
+[deployables.red."EWR".crates."EWR Crate"]
+weight = 1500
+required = 1
+max_drop_height_agl = 20
+max_drop_speed = 50
+
+[deployables.red."FARP"]
+template = "RDEPFARP"
+limit = 4
+limit_enforce = "DeleteOldest"
+cost = 200
+
+[deployables.red."FARP".logistics]
+pad_templates = ["DEPRFARPPAD0", "DEPRFARPPAD1", "DEPRFARPPAD2", "DEPRFARPPAD3"]
+ammo_template = "DEPRFARPAMMO"
+fuel_template = "DEPRFARPFUEL"
+barracks_template = "DEPRFARPTENT"
+
+[deployables.red."FARP".crates."FARP Crate"]
+weight = 1500
+required = 5
+max_drop_height_agl = 10
+max_drop_speed = 50
+
+# the engineer squads: one Willys each (BENGINEER, RENGINEER)
+[engineer_squad.blue]
+template = "BENGINEER"
+weight = 800
+supply_capacity = 100
+
+[engineer_squad.red]
+template = "RENGINEER"
+weight = 800
+supply_capacity = 100

@@ -1,0 +1,802 @@
+# Unit definitions (unitdefs.h): one stanza for each DCS unit type, with all
+# of its properties in one place. The mission's bftools config names this
+# file ([mission_build] unit_definitions); bflib reads it over the campaign
+# config's unit_classification at each load, and bftools checks it at each
+# build.
+#
+# tags: the unit_classification tags (written from afghanistan_CFG,
+# 2026-12-08). radio, radio_range_meters, radio_mast_height_meters,
+# radio_relay, objective_radio: the radio network (docs/design-radio.md):
+# only a type with radio = true carries a radio; one without
+# radio_range_meters reaches 75000 m, without radio_mast_height_meters stands
+# at 5 m. For now every vehicle, aircraft and squad type carries one (the
+# designer, 2026-12-08); statics carry none.
+
+
+# ---- squads: 50 km from a 3 m mast ----
+
+[units."2B11 mortar"]
+tags = ["Infantry", "LR", "Artillery"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Infantry AK"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Infantry AK Ins"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Infantry AK ver2"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Infantry AK ver3"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Pak40"]
+tags = ["Infantry", "HeavyCannon", "MR"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Paratrooper AKS-74"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Paratrooper RPG-16"]
+tags = ["Infantry", "MR", "RPG"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Soldier AK"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Soldier M249"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Soldier M4"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Soldier M4 GRG"]
+tags = ["Infantry", "SR", "SmallArms"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Soldier RPG"]
+tags = ["Infantry", "MR", "RPG"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Soldier stinger"]
+tags = ["SAM", "Infantry", "SR", "IRGuided", "Launcher", "Driveable"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+[units."Stinger comm"]
+tags = ["SAM", "Infantry", "ControlUnit", "Unarmed"]
+radio = true
+radio_range_meters = 50000
+radio_mast_height_meters = 3
+
+
+# ---- vehicles: 75 km from 5 m (the defaults) ----
+
+[units."1L13 EWR"]
+tags = ["EWR", "Unarmed"]
+radio = true
+
+[units."2S6 Tunguska"]
+tags = ["SAM", "AAA", "SR", "OpticallyGuided", "Launcher", "Driveable"]
+radio = true
+
+[units."55G6 EWR"]
+tags = ["EWR", "Unarmed"]
+radio = true
+
+[units."ATZ-10"]
+tags = ["Logistics", "Unarmed"]
+radio = true
+
+[units."ATZ-5"]
+tags = ["Logistics", "Unarmed"]
+radio = true
+
+[units."BMD-1"]
+tags = ["APC", "MR", "ATGM", "LightCannon", "Driveable"]
+radio = true
+
+[units."BMP-1"]
+tags = ["APC", "MR", "ATGM", "LightCannon", "Driveable"]
+radio = true
+
+[units."BMP-3"]
+tags = ["APC", "MR", "ATGM", "LightCannon", "Driveable"]
+radio = true
+
+[units."bofors40"]
+tags = ["AAA", "LR"]
+radio = true
+
+[units."BTR-80"]
+tags = ["APC", "SR", "LightCannon", "Driveable"]
+radio = true
+
+[units."BTR-82A"]
+tags = ["APC", "SR", "LightCannon", "Driveable"]
+radio = true
+
+[units."Cobra"]
+tags = ["Driveable", "SR"]
+radio = true
+
+[units."FPS-117"]
+tags = ["EWR", "Unarmed"]
+radio = true
+
+[units."FPS-117 ECS"]
+tags = ["EWR", "Unarmed"]
+radio = true
+
+[units."generator_5i57"]
+tags = ["LR", "SAM", "RadarGuided"]
+radio = true
+
+[units."Gepard"]
+tags = ["AAA", "LR", "RadarGuided", "Driveable"]
+radio = true
+
+[units."Grad-URAL"]
+tags = ["Artillery", "Driveable"]
+radio = true
+
+[units."Grad_FDDM"]
+tags = ["Unarmed", "Driveable"]
+radio = true
+
+[units."Hawk cwar"]
+tags = ["SAM", "LR", "RadarGuided", "AuxRadarUnit"]
+radio = true
+
+[units."Hawk ln"]
+tags = ["SAM", "LR", "RadarGuided", "Launcher"]
+radio = true
+
+[units."Hawk pcp"]
+tags = ["SAM", "LR", "RadarGuided", "ControlUnit"]
+radio = true
+
+[units."Hawk sr"]
+tags = ["SAM", "LR", "RadarGuided", "SearchRadar"]
+radio = true
+
+[units."Hawk tr"]
+tags = ["SAM", "LR", "RadarGuided", "TrackRadar"]
+radio = true
+
+[units."HEMTT_C-RAM_Phalanx"]
+tags = ["AAA", "EngagesWeapons", "MR"]
+radio = true
+
+[units."HL_KORD"]
+tags = ["SR", "SmallArms", "Driveable"]
+radio = true
+
+[units."HL_ZU-23"]
+tags = ["AAA", "SR", "Driveable"]
+radio = true
+
+[units."Kub 1S91 str"]
+tags = ["SAM", "MR", "RadarGuided", "TrackRadar", "SearchRadar"]
+radio = true
+
+[units."Kub 2P25 ln"]
+tags = ["SAM", "MR", "RadarGuided", "Launcher"]
+radio = true
+
+[units."Leopard-2"]
+tags = ["Armor", "MR", "HeavyCannon", "SmallArms", "Driveable"]
+radio = true
+
+[units."Leopard1A3"]
+tags = ["Armor", "MR", "HeavyCannon", "SmallArms", "Driveable"]
+radio = true
+
+[units."M 818"]
+tags = ["Logistics", "Unarmed", "Driveable"]
+radio = true
+
+[units."M-1 Abrams"]
+tags = ["Armor", "MR", "HeavyCannon", "SmallArms", "Driveable"]
+radio = true
+
+[units."M-109"]
+tags = ["Armor", "Artillery", "Driveable"]
+radio = true
+
+[units."M-113"]
+tags = ["APC", "SmallArms", "Driveable"]
+radio = true
+
+[units."M-2 Bradley"]
+tags = ["APC", "MR", "ATGM", "LightCannon", "Driveable"]
+radio = true
+
+[units."M1043 HMMWV Armament"]
+tags = ["Driveable", "SR"]
+radio = true
+
+[units."M1097 Avenger"]
+tags = ["SAM", "SR", "IRGuided", "Launcher", "SmallArms", "Driveable"]
+radio = true
+
+[units."M1126 Stryker ICV"]
+tags = ["APC", "SR", "SmallArms", "Driveable"]
+radio = true
+
+[units."M1134 Stryker ATGM"]
+tags = ["APC", "MR", "ATGM", "SmallArms", "Driveable"]
+radio = true
+
+[units."M30_CC"]
+tags = ["Infantry", "LR", "Artillery"]
+radio = true
+
+[units."M48 Chaparral"]
+tags = ["SAM", "SR", "IRGuided", "Launcher", "Driveable"]
+radio = true
+
+[units."M6 Linebacker"]
+tags = ["SAM", "APC", "SR", "IRGuided", "Launcher", "LightCannon", "Driveable"]
+radio = true
+
+[units."M978 HEMTT Tanker"]
+tags = ["Logistics", "Unarmed"]
+radio = true
+
+[units."MLRS"]
+tags = ["Artillery", "Driveable"]
+radio = true
+
+[units."Osa 9A33 ln"]
+tags = ["SAM", "SR", "RadarGuided", "TrackRadar", "SearchRadar", "Launcher", "Driveable"]
+radio = true
+
+[units."p-19 s-125 sr"]
+tags = ["SAM", "LR", "RadarGuided", "SearchRadar"]
+radio = true
+
+[units."Patriot AMG"]
+tags = ["LR", "SAM", "RadarGuided", "ControlUnit"]
+radio = true
+
+[units."Patriot cp"]
+tags = ["SAM", "LR", "ControlUnit", "RadarGuided"]
+radio = true
+
+[units."Patriot ECS"]
+tags = ["LR", "SAM", "RadarGuided", "ControlUnit"]
+radio = true
+
+[units."Patriot EPP"]
+tags = ["SAM", "LR", "RadarGuided"]
+radio = true
+
+[units."Patriot ln"]
+tags = ["LR", "SAM", "Launcher", "RadarGuided"]
+radio = true
+
+[units."Patriot str"]
+tags = ["LR", "SAM", "SearchRadar", "TrackRadar", "RadarGuided"]
+radio = true
+
+[units."RD_75"]
+tags = ["SAM", "LR", "RadarGuided", "AuxRadarUnit"]
+radio = true
+
+[units."RLS_19J6"]
+tags = ["SAM", "LR", "RadarGuided", "SearchRadar"]
+radio = true
+
+[units."Roland ADS"]
+tags = ["SAM", "MR", "RadarGuided", "EngagesWeapons", "TrackRadar", "SearchRadar", "Launcher", "Driveable"]
+radio = true
+
+[units."RPC_5N62V"]
+tags = ["LR", "SAM", "TrackRadar", "RadarGuided"]
+radio = true
+
+[units."S-200_Launcher"]
+tags = ["LR", "SAM", "Launcher", "RadarGuided"]
+radio = true
+
+[units."S-300PS 40B6M tr"]
+tags = ["LR", "SAM", "RadarGuided", "TrackRadar"]
+radio = true
+
+[units."S-300PS 40B6MD sr"]
+tags = ["LR", "SAM", "RadarGuided", "SearchRadar"]
+radio = true
+
+[units."S-300PS 54K6 cp"]
+tags = ["LR", "SAM", "RadarGuided", "ControlUnit"]
+radio = true
+
+[units."S-300PS 5P85C ln"]
+tags = ["LR", "SAM", "RadarGuided", "Launcher"]
+radio = true
+
+[units."S-300PS 5P85D ln"]
+tags = ["LR", "SAM", "RadarGuided", "Launcher"]
+radio = true
+
+[units."S-300PS 64H6E sr"]
+tags = ["LR", "SAM", "RadarGuided", "SearchRadar"]
+radio = true
+
+[units."S-60_Type59_Artillery"]
+tags = ["AAA", "LR"]
+radio = true
+
+[units."S_75M_Volhov"]
+tags = ["SAM", "LR", "RadarGuided", "Launcher"]
+radio = true
+
+[units."SA-11 Buk CC 9S470M1"]
+tags = ["SAM", "LR", "RadarGuided", "ControlUnit"]
+radio = true
+
+[units."SA-11 Buk LN 9A310M1"]
+tags = ["SAM", "LR", "RadarGuided", "TrackRadar", "Launcher"]
+radio = true
+
+[units."SA-11 Buk SR 9S18M1"]
+tags = ["SAM", "LR", "RadarGuided", "SearchRadar"]
+radio = true
+
+[units."SA-18 Igla comm"]
+tags = ["SAM", "SR", "IRGuided", "ControlUnit"]
+radio = true
+
+[units."SA-18 Igla manpad"]
+tags = ["SAM", "SR", "IRGuided", "Launcher", "Driveable"]
+radio = true
+
+[units."SA-18 Igla-S comm"]
+tags = ["SAM", "SR", "IRGuided", "ControlUnit"]
+radio = true
+
+[units."SA-18 Igla-S manpad"]
+tags = ["SAM", "SR", "IRGuided", "Launcher", "Driveable"]
+radio = true
+
+[units."SAU Msta"]
+tags = ["Armor", "Artillery", "SmallArms", "Driveable"]
+radio = true
+
+[units."Smerch"]
+tags = ["Artillery", "Driveable"]
+radio = true
+
+[units."Smerch_HE"]
+tags = ["Artillery", "Driveable"]
+radio = true
+
+[units."SNR_75V"]
+tags = ["SAM", "LR", "RadarGuided", "TrackRadar"]
+radio = true
+
+[units."Strela-1 9P31"]
+tags = ["SAM", "SR", "IRGuided", "Launcher", "Driveable"]
+radio = true
+
+[units."Strela-10M3"]
+tags = ["SAM", "SR", "IRGuided", "Launcher", "Driveable"]
+radio = true
+
+[units."T-55"]
+tags = ["Armor", "MR", "HeavyCannon", "SmallArms", "Driveable"]
+radio = true
+
+[units."T-72B"]
+tags = ["Armor", "MR", "HeavyCannon", "SmallArms", "Driveable"]
+radio = true
+
+[units."T-80UD"]
+tags = ["Armor", "MR", "ATGM", "HeavyCannon", "SmallArms", "Driveable"]
+radio = true
+
+[units."T155_Firtina"]
+tags = ["Armor", "LR", "Artillery", "SmallArms", "Driveable"]
+radio = true
+
+[units."tacr2a"]
+tags = ["AAA", "SR"]
+radio = true
+
+[units."Tor 9A331"]
+tags = ["SAM", "MR", "RadarGuided", "EngagesWeapons", "TrackRadar", "SearchRadar", "Launcher", "Driveable"]
+radio = true
+
+[units."tt_B8M1"]
+tags = ["Artillery", "Driveable"]
+radio = true
+
+[units."tt_ZU-23"]
+tags = ["AAA", "SR"]
+radio = true
+
+[units."Uragan_BM-27"]
+tags = ["Artillery", "Driveable"]
+radio = true
+
+[units."Ural-375"]
+tags = ["Logistics", "Unarmed", "Driveable"]
+radio = true
+
+[units."Ural-375 ZU-23"]
+tags = ["AAA", "SR"]
+radio = true
+
+[units."Ural-375 ZU-23 Insurgent"]
+tags = ["AAA", "SR"]
+radio = true
+
+[units."Ural-4320-31"]
+tags = ["Logistics", "Unarmed"]
+radio = true
+
+[units."Ural-4320T"]
+tags = ["Logistics", "Unarmed"]
+radio = true
+
+[units."VAB_Mephisto"]
+tags = ["APC", "MR", "ATGM", "SmallArms", "Driveable"]
+radio = true
+
+[units."Vulcan"]
+tags = ["AAA", "MR", "RadarGuided", "Driveable"]
+radio = true
+
+[units."Willys_MB"]
+tags = ["Unarmed", "Driveable"]
+radio = true
+
+[units."ZSU-23-4 Shilka"]
+tags = ["AAA", "SR", "RadarGuided", "Driveable"]
+radio = true
+
+[units."ZSU_57_2"]
+tags = ["AAA", "MR", "Driveable"]
+radio = true
+
+[units."ZU-23 Emplacement"]
+tags = ["AAA", "SR"]
+radio = true
+
+[units."ZU-23 Emplacement Closed"]
+tags = ["AAA", "SR"]
+radio = true
+
+
+# ---- aircraft: 300 km; the AWACS relay (for now) ----
+
+[units."A-10A"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."A-10C"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."A-10C_2"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."A-50"]
+tags = ["Fixedwing", "AWACS", "Link16"]
+radio = true
+radio_range_meters = 300000
+radio_relay = true
+
+[units."AH-64D_BLK_II"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."AJS37"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."AV8BNA"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."B-1B"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."C-101CC"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."CH-47Fbl1"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."E-3A"]
+tags = ["Fixedwing", "AWACS", "Link16"]
+radio = true
+radio_range_meters = 300000
+radio_relay = true
+
+[units."F-14B"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."F-15C"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."F-15E"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."F-15ESE"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."F-16C_50"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."F-4E-45MC"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."F-5E-3"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."FA-18C_hornet"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."IL-78M"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."J-11A"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."JF-17"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."Ka-50"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."Ka-50_3"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."KC-135"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."KC130"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."KC135MPRS"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."L-39C"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."L-39ZA"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."M-2000C"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."MB-339A"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."Mi-24P"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."Mi-8MT"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."MiG-21Bis"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."MiG-29A"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."MiG-29S"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."Mirage-F1EE"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."MosquitoFBMkVI"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."MQ-9 Reaper"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."OH-58D"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."OH58D"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."SA342L"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."SA342M"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+[units."Su-25"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."Su-25T"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."Su-27"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."Su-33"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."TF-51D"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."Tu-22M3"]
+tags = ["Fixedwing"]
+radio = true
+radio_range_meters = 300000
+
+[units."UH-1H"]
+tags = ["Helicopter"]
+radio = true
+radio_range_meters = 300000
+
+
+# ---- statics: no radio ----
+
+[units.".Ammunition depot"]
+tags = ["Logistics", "Unarmed"]
+
+[units."Airshow_Cone"]
+tags = ["Unarmed"]
+
+[units."ammo_cargo"]
+tags = ["Logistics", "Unarmed"]
+
+[units."container_cargo"]
+tags = ["Logistics", "Unarmed"]
+
+[units."Cow"]
+tags = ["Logistics", "Unarmed"]
+
+[units."FARP Ammo Dump Coating"]
+tags = ["Logistics", "Unarmed"]
+
+[units."FARP Fuel Depot"]
+tags = ["Logistics", "Unarmed"]
+
+[units."FARP Tent"]
+tags = ["Logistics", "Unarmed"]
+
+[units."GeneratorF"]
+tags = ["Logistics", "Unarmed"]
+
+[units."Invisible FARP"]
+tags = ["Logistics", "Unarmed", "Invincible"]
+
+[units."outpost"]
+tags = ["Logistics", "SR", "SmallArms"]
+
+[units."SA Ski Ramp"]
+tags = ["Logistics", "Unarmed"]
+
+[units."TV tower"]
+tags = ["Unarmed"]
